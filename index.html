@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Van Foton VIP — Cotizador Ejecutivo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #090d16;
+            color: #f3f4f6;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.22), transparent 45%),
+                        radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.14), transparent 45%);
+        }
+        .split-calendar-surface {
+            background: linear-gradient(90deg, #070b14 0%, #0b1120 44%, #cbd5e1 50%, #f8fafc 58%, #ffffff 100%);
+        }
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-blue-500 selection:text-white">
+
+    <!-- VISTA PÚBLICA (CLIENTES) -->
+    <div id="publicView" class="max-w-4xl mx-auto px-4 py-6 sm:py-10">
+
+        <!-- Header / Portada -->
+        <header class="hero-gradient relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/90 p-6 sm:p-10 shadow-2xl mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 rounded-full bg-blue-500/15 border border-blue-400/30 px-3.5 py-1 text-xs font-semibold text-blue-300 mb-4">
+                        <i class="ph-fill ph-sparkle text-blue-400"></i>
+                        Servicio Privado &amp; Ejecutivo
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                        Van Foton <span id="vipTrigger" title="Acceso reservado" class="cursor-pointer select-none text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">VIP</span>
+                    </h1>
+                    <p class="mt-2 text-slate-300 text-sm sm:text-base max-w-xl">
+                        Traslados seguros, cómodos y con total privacidad a nivel regional y nacional. Cotiza tu viaje al instante.
+                    </p>
+                </div>
+                <div class="flex sm:flex-col items-center sm:items-end gap-2 bg-slate-950/60 border border-slate-800 rounded-2xl p-4 shrink-0">
+                    <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Tarifa Base</span>
+                    <div class="flex items-baseline gap-1">
+                        <span id="headerRateDisplay" class="text-3xl font-extrabold text-emerald-400">$2.00</span>
+                        <span class="text-sm text-slate-400 font-medium">/ km</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Servicios Incluidos (barras rectangulares completas) -->
+            <div class="grid grid-cols-1 gap-3 mt-8">
+                <div class="flex items-center gap-3.5 rounded-2xl bg-slate-950/75 border border-slate-800/80 px-4 py-3.5">
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400">
+                        <i class="ph-bold ph-wifi-high text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-white leading-tight">Starlink</p>
+                        <p class="text-xs text-slate-400">Wi-Fi satelital</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3.5 rounded-2xl bg-slate-950/75 border border-slate-800/80 px-4 py-3.5">
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
+                        <i class="ph-bold ph-snowflake text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-white leading-tight">Aire Full</p>
+                        <p class="text-xs text-slate-400">Ambiente frío</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3.5 rounded-2xl bg-slate-950/75 border border-slate-800/80 px-4 py-3.5">
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-500/15 text-purple-400">
+                        <i class="ph-bold ph-shield-check text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-white leading-tight">Polarizados</p>
+                        <p class="text-xs text-slate-400">Full privacidad</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3.5 rounded-2xl bg-slate-950/75 border border-slate-800/80 px-4 py-3.5">
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+                        <i class="ph-bold ph-armchair text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-white leading-tight">Confort VIP</p>
+                        <p class="text-xs text-slate-400">100% privado</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sección Principal (una columna vertical, igual que antes) -->
+        <div class="grid grid-cols-1 gap-6">
+
+            <!-- Calculadora -->
+            <section class="rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-xl">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="ph-fill ph-calculator text-blue-400"></i>
+                        Calcula tu Viaje
+                    </h2>
+                    <button id="resetBtn" type="button" class="text-xs font-medium text-slate-400 hover:text-white transition flex items-center gap-1">
+                        <i class="ph ph-arrow-counter-clockwise"></i> Limpiar
+                    </button>
+                </div>
+
+                <div class="space-y-5">
+                    <!-- Rutas frecuentes -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                            Rutas frecuentes (opcional)
+                        </label>
+                        <div id="presetsContainer" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <!-- Origen y Destino -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="origin" class="block text-sm font-medium text-slate-300">Origen</label>
+                                <button id="gpsBtn" type="button" class="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+                                    <i class="ph-bold ph-crosshair"></i> Mi ubicación
+                                </button>
+                            </div>
+                            <div class="relative">
+                                <i class="ph-fill ph-map-pin text-emerald-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input id="origin" type="text" placeholder="Ej. Guacara" value="Guacara"
+                                    class="w-full rounded-xl border border-slate-700 bg-slate-950 pl-10 pr-4 py-3 text-sm text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="destination" class="block text-sm font-medium text-slate-300 mb-1.5">Destino</label>
+                            <div class="relative">
+                                <i class="ph-fill ph-flag-checkered text-blue-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input id="destination" type="text" placeholder="¿A dónde vamos?" value="Valencia"
+                                    class="w-full rounded-xl border border-slate-700 bg-slate-950 pl-10 pr-4 py-3 text-sm text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Distancia bloqueada + cálculo por carretera -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="kmInput" class="block text-sm font-medium text-slate-300">
+                                Distancia estimada (Kilómetros)
+                            </label>
+                            <button id="calcRouteBtn" type="button" class="text-xs font-semibold text-blue-400 hover:text-blue-300">
+                                Calcular ruta
+                            </button>
+                        </div>
+                        <div class="relative flex items-center">
+                            <i class="ph-bold ph-path text-slate-400 absolute left-3.5"></i>
+                            <input id="kmInput" type="number" min="1" step="0.1" value="17.7" readonly
+                                class="w-full rounded-xl border border-slate-800 bg-slate-950/90 pl-10 pr-24 py-3 text-lg font-bold text-slate-200 cursor-not-allowed">
+                            <span class="absolute right-3 rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-400">
+                                Bloqueado
+                            </span>
+                        </div>
+                        <p id="routeStatus" class="mt-1.5 text-xs text-slate-400">Ruta calculada automáticamente al completar origen y destino.</p>
+                    </div>
+
+                    <!-- Modalidad -->
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Modalidad</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" id="oneWayBtn"
+                                class="rounded-xl border border-blue-500 bg-blue-500/15 py-3 px-4 text-sm font-semibold text-blue-300 transition flex items-center justify-center gap-2">
+                                <i class="ph-bold ph-arrow-right"></i> Solo Ida
+                            </button>
+                            <button type="button" id="roundTripBtn"
+                                class="rounded-xl border border-slate-700 bg-slate-950 py-3 px-4 text-sm font-semibold text-slate-400 hover:text-white transition flex items-center justify-center gap-2">
+                                <i class="ph-bold ph-arrows-left-right"></i> Ida y Vuelta
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Calendario Bipartido + Fecha y Hora -->
+                    <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 space-y-4">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                                    <i class="ph-fill ph-calendar-check text-emerald-400"></i>
+                                    Calendario y Horario en Vivo
+                                </h3>
+                                <p id="liveSyncBadge" class="text-[11px] text-slate-400">Sincronización local</p>
+                                <p id="calendarHint" class="text-[11px] text-emerald-300 mt-0.5">Selecciona la fecha de ida en el calendario.</p>
+                            </div>
+                            <button id="clearCalendarDatesBtn" type="button" class="hidden rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:text-white">
+                                Reiniciar
+                            </button>
+                        </div>
+
+                        <!-- Calendario Bipartido (Negro -> Difuminado -> Blanco) -->
+                        <div class="split-calendar-surface rounded-2xl p-3.5 border border-slate-700/70 shadow-inner">
+                            <div class="flex items-center justify-between mb-3">
+                                <button id="prevMonthBtn" type="button" class="h-8 w-8 rounded-lg bg-slate-900/90 text-white flex items-center justify-center border border-slate-700 disabled:opacity-30">
+                                    <i class="ph-bold ph-caret-left"></i>
+                                </button>
+                                <span id="calendarMonthLabel" class="text-xs font-extrabold uppercase tracking-wider text-white bg-slate-900/85 px-3 py-1 rounded-full"></span>
+                                <button id="nextMonthBtn" type="button" class="h-8 w-8 rounded-lg bg-slate-900/90 text-white flex items-center justify-center border border-slate-700">
+                                    <i class="ph-bold ph-caret-right"></i>
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold mb-1.5">
+                                <span class="text-slate-300">L</span>
+                                <span class="text-slate-300">M</span>
+                                <span class="text-slate-200">M</span>
+                                <span class="text-slate-500">J</span>
+                                <span class="text-slate-700">V</span>
+                                <span class="text-slate-800">S</span>
+                                <span class="text-slate-900">D</span>
+                            </div>
+                            <div id="calendarGrid" class="grid grid-cols-7 gap-1"></div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="departureDate" class="block text-xs font-medium text-slate-400 mb-1">Fecha de ida</label>
+                                <input id="departureDate" type="date" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white">
+                            </div>
+                            <div>
+                                <label for="departureTime" class="block text-xs font-medium text-slate-400 mb-1">Hora de ida</label>
+                                <input id="departureTime" type="time" value="08:00" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white">
+                            </div>
+                        </div>
+
+                        <div id="returnFields" class="hidden grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <div>
+                                <label for="returnDate" class="block text-xs font-medium text-slate-400 mb-1">Fecha de vuelta</label>
+                                <input id="returnDate" type="date" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white">
+                            </div>
+                            <div>
+                                <label for="returnTime" class="block text-xs font-medium text-slate-400 mb-1">Hora de vuelta</label>
+                                <input id="returnTime" type="time" value="18:00" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white">
+                            </div>
+                        </div>
+
+                        <div id="conflictAlert" class="hidden rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-200"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resumen -->
+            <aside class="flex flex-col justify-between rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-900 to-slate-950 p-6 shadow-xl">
+                <div>
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2 mb-5">
+                        <i class="ph-fill ph-receipt text-emerald-400"></i>
+                        Resumen de Cotización
+                    </h2>
+
+                    <div class="space-y-3 rounded-2xl bg-slate-950/80 border border-slate-800/80 p-4 text-sm">
+                        <div class="flex justify-between gap-2">
+                            <span class="text-slate-400">Ruta</span>
+                            <span id="summaryRoute" class="font-semibold text-white text-right">Guacara → Valencia</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Modalidad</span>
+                            <span id="summaryMode" class="font-semibold text-blue-300">Solo Ida</span>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <span class="text-slate-400">Fecha / Hora</span>
+                            <span id="summarySchedule" class="font-semibold text-emerald-300 text-right">—</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Distancia a cobrar</span>
+                            <span id="summaryKm" class="font-semibold text-white">17.7 km</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Tarifa por km</span>
+                            <span id="summaryRate" class="font-semibold text-white">$2.00</span>
+                        </div>
+                        <div class="border-t border-slate-800 pt-3 mt-3 flex justify-between items-baseline">
+                            <span class="text-base font-bold text-slate-200">Total estimado</span>
+                            <div class="text-right">
+                                <span id="summaryTotal" class="text-3xl font-extrabold text-emerald-400 block">$35.40</span>
+                                <span id="summaryBs" class="text-xs font-semibold text-amber-300">Tasa BCV no configurada</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 rounded-xl bg-blue-500/10 border border-blue-500/20 p-3.5 text-xs text-blue-200 flex items-start gap-2.5">
+                        <i class="ph-fill ph-info text-blue-400 text-base shrink-0 mt-0.5"></i>
+                        <p>
+                            Incluye servicio privado en <strong>Van Foton</strong> con <strong>aire acondicionado full</strong>, <strong>vidrios polarizados</strong> y conectividad <strong>Starlink</strong> (según disponibilidad de ruta).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-6 space-y-3">
+                    <button id="whatsappBtn" type="button"
+                        class="w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-3.5 px-4 transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20">
+                        <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+                        Reservar por WhatsApp
+                    </button>
+                    <button id="copyBtn" type="button"
+                        class="w-full rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-white font-semibold py-3 px-4 transition flex items-center justify-center gap-2 text-sm">
+                        <i class="ph-bold ph-copy"></i>
+                        Copiar cotización
+                    </button>
+                </div>
+
+                <div id="toast" class="hidden mt-3 text-center text-xs font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-lg py-2"></div>
+            </aside>
+        </div>
+
+        <footer class="mt-8 text-center text-xs text-slate-500">
+            * Los precios son referenciales y pueden ajustarse según tiempo de espera o peajes.
+        </footer>
+    </div>
+
+    <!-- VISTA PRIVADA DEL DUEÑO (APARTADO SEPARADO) -->
+    <section id="ownerPanel" class="hidden max-w-4xl mx-auto px-4 py-6 sm:py-10">
+        <div class="rounded-3xl border border-amber-500/30 bg-slate-900 p-6 sm:p-8 shadow-2xl space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-5">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 px-3 py-1 text-xs font-bold text-amber-300 mb-2">
+                        <i class="ph-fill ph-lock-key"></i> Administración Privada
+                    </span>
+                    <h2 class="text-2xl font-extrabold text-white">Panel de Dueño — Van Foton VIP</h2>
+                    <p class="text-xs text-slate-400 mt-1">Configuración de tarifas, tasa BCV, rutas y despacho de viajes.</p>
+                </div>
+                <button id="backToPublicBtn" type="button"
+                    class="rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 px-4 py-2.5 text-sm font-bold text-white flex items-center justify-center gap-2 shrink-0">
+                    <i class="ph-bold ph-arrow-left"></i> Volver a la página principal
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                    <label for="ownerRateInput" class="block text-xs font-semibold text-slate-400 mb-1.5">Tarifa por km ($)</label>
+                    <input id="ownerRateInput" type="number" step="0.1" min="0.5" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white">
+                </div>
+                <div>
+                    <label for="ownerPhoneInput" class="block text-xs font-semibold text-slate-400 mb-1.5">WhatsApp (ej. 58412...)</label>
+                    <input id="ownerPhoneInput" type="text" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white">
+                </div>
+                <div>
+                    <label for="ownerBcvInput" class="block text-xs font-semibold text-slate-400 mb-1.5">Tasa BCV (Bs / $)</label>
+                    <div class="flex gap-2">
+                        <input id="ownerBcvInput" type="number" step="0.01" min="0" placeholder="Ej. 52.40" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white">
+                        <button id="fetchBcvBtn" type="button" class="rounded-xl bg-blue-600 hover:bg-blue-500 px-3 text-xs font-bold text-white shrink-0">BCV</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+                <button id="saveOwnerBtn" type="button" class="rounded-xl bg-emerald-500 hover:bg-emerald-400 px-5 py-2.5 text-sm font-extrabold text-slate-950">
+                    Guardar cambios
+                </button>
+                <button id="exportCsvBtn" type="button" class="rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 px-4 py-2.5 text-sm font-semibold text-white">
+                    Exportar CSV
+                </button>
+            </div>
+
+            <!-- Gestión de rutas frecuentes -->
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 space-y-3">
+                <h3 class="text-sm font-bold text-white">Rutas frecuentes (agregar, editar o eliminar)</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <input id="newPresetName" type="text" placeholder="Nombre (ej. Maracay)"
+                        class="sm:col-span-2 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm text-white">
+                    <div class="flex gap-2">
+                        <input id="newPresetKm" type="number" min="1" step="0.5" placeholder="KM"
+                            class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm text-white">
+                        <button id="addPresetBtn" type="button" class="rounded-xl bg-blue-600 hover:bg-blue-500 px-4 py-2 text-xs font-bold text-white shrink-0">
+                            Agregar
+                        </button>
+                    </div>
+                </div>
+                <div id="ownerPresetsList" class="space-y-2"></div>
+            </div>
+
+            <div>
+                <h3 class="text-sm font-bold text-white mb-3">Historial de reservas / cotizaciones</h3>
+                <div id="bookingsHistory" class="space-y-2.5"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL DE ACCESO DE DUEÑO (SIN MOSTRAR EL PIN) -->
+    <div id="pinModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm rounded-3xl border border-slate-700 bg-slate-900 p-6 shadow-2xl">
+            <h3 class="text-lg font-extrabold text-white mb-1">Acceso de Dueño</h3>
+            <p class="text-xs text-slate-400 mb-4">Ingresa tu clave privada para administrar la página.</p>
+            <input id="pinInput" type="password" inputmode="numeric" placeholder="Ingresa el PIN"
+                class="w-full rounded-xl border border-amber-400/60 bg-slate-950 px-4 py-3 text-sm text-white mb-4 focus:outline-none">
+            <div id="pinError" class="hidden text-xs font-semibold text-rose-400 mb-3">PIN incorrecto.</div>
+            <div class="flex justify-end gap-2">
+                <button id="cancelPinBtn" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-200">
+                    Cancelar
+                </button>
+                <button id="submitPinBtn" type="button" class="rounded-xl bg-blue-600 hover:bg-blue-500 px-5 py-2.5 text-sm font-bold text-white">
+                    Entrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+        import {
+            getFirestore, collection, addDoc, onSnapshot, query, orderBy, getDocs, where
+        } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+        // Configuración de respaldo para publicaciones externas (completa con tus claves de Firebase si no vienen inyectadas)
+        const FIREBASE_FALLBACK_CONFIG = {
+            apiKey: '',
+            authDomain: '',
+            projectId: '',
+            storageBucket: '',
+            messagingSenderId: '',
+            appId: ''
+        };
+
+        const STORAGE_KEYS = {
+            config: 'van_foton_config_v1',
+            bookings: 'van_foton_bookings_v1'
+        };
+
+        const DEFAULT_CONFIG = {
+            rate: 2.0,
+            phone: '584121328381',
+            bcvRate: 0,
+            pin: '1234',
+            presets: [
+                { name: 'Patanemo' },
+                { name: 'Gañango' },
+                { name: 'Morrocoy' },
+                { name: 'Ocumare' },
+                { name: 'Colonia Tovar' }
+            ]
+        };
+
+        function loadConfig() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.config);
+                return raw ? { ...DEFAULT_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_CONFIG };
+            } catch {
+                return { ...DEFAULT_CONFIG };
+            }
+        }
+
+        function saveConfig(cfg) {
+            localStorage.setItem(STORAGE_KEYS.config, JSON.stringify(cfg));
+        }
+
+        function loadLocalBookings() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.bookings);
+                return raw ? JSON.parse(raw) : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveLocalBookings(list) {
+            localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(list));
+        }
+
+        let config = loadConfig();
+        let bookings = loadLocalBookings();
+        let isRoundTrip = false;
+        let routeTimer = null;
+        let isSubmittingBooking = false;
+        let calendarSelectionStep = 'departure';
+        let vipTapCount = 0;
+        let vipTapTimer = null;
+        let longPressTimer = null;
+        let cloudDb = null;
+
+        // DOM references
+        const publicView = document.getElementById('publicView');
+        const ownerPanel = document.getElementById('ownerPanel');
+        const originInput = document.getElementById('origin');
+        const destinationInput = document.getElementById('destination');
+        const kmInput = document.getElementById('kmInput');
+        const routeStatus = document.getElementById('routeStatus');
+        const oneWayBtn = document.getElementById('oneWayBtn');
+        const roundTripBtn = document.getElementById('roundTripBtn');
+        const returnFields = document.getElementById('returnFields');
+        const departureDateInput = document.getElementById('departureDate');
+        const departureTimeInput = document.getElementById('departureTime');
+        const returnDateInput = document.getElementById('returnDate');
+        const returnTimeInput = document.getElementById('returnTime');
+        const conflictAlert = document.getElementById('conflictAlert');
+        const toast = document.getElementById('toast');
+
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        function getTodayIso() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function getCurrentMonthStart() {
+            const now = new Date();
+            return new Date(now.getFullYear(), now.getMonth(), 1);
+        }
+
+        let calendarCursor = getCurrentMonthStart();
+
+        function syncDateBounds() {
+            const todayIso = getTodayIso();
+            departureDateInput.min = todayIso;
+            returnDateInput.min = departureDateInput.value || todayIso;
+            if (!departureDateInput.value || departureDateInput.value < todayIso) {
+                departureDateInput.value = todayIso;
+            }
+            if (returnDateInput.value && returnDateInput.value < departureDateInput.value) {
+                returnDateInput.value = departureDateInput.value;
+            }
+        }
+
+        function updateCalendarHint() {
+            const hint = document.getElementById('calendarHint');
+            const clearBtn = document.getElementById('clearCalendarDatesBtn');
+            if (!hint || !clearBtn) return;
+
+            if (!isRoundTrip) {
+                hint.textContent = 'Solo Ida: toca un día para elegir la fecha de salida.';
+                clearBtn.classList.add('hidden');
+                return;
+            }
+
+            clearBtn.classList.remove('hidden');
+            if (calendarSelectionStep === 'return') {
+                hint.textContent = 'Ida y Vuelta: ahora toca la fecha de regreso (o el mismo día si es ida y vuelta hoy).';
+            } else if (returnDateInput.value && returnDateInput.value === departureDateInput.value) {
+                hint.textContent = 'Ida y Vuelta el mismo día (toca para cambiar la fecha de ida).';
+            } else {
+                hint.textContent = 'Ida y Vuelta: toca la fecha de ida; luego la de vuelta.';
+            }
+        }
+
+        function renderPresets() {
+            const container = document.getElementById('presetsContainer');
+            container.innerHTML = '';
+            config.presets.forEach(p => {
+                const name = typeof p === 'string' ? p : p.name;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'rounded-xl border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-blue-500 hover:bg-blue-500/10 transition';
+                btn.textContent = name;
+                btn.addEventListener('click', () => {
+                    destinationInput.value = name;
+                    routeStatus.textContent = `Calculando distancia real hacia ${name}...`;
+                    updateCalculation();
+                    calculateRoadDistance();
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        function toMinutes(timeStr) {
+            if (!timeStr || !timeStr.includes(':')) return null;
+            const [h, m] = timeStr.split(':').map(Number);
+            return h * 60 + m;
+        }
+
+        function checkConflict(dateStr, timeStr) {
+            const targetMin = toMinutes(timeStr);
+            if (!dateStr || targetMin === null) return null;
+            return bookings.find(b => {
+                if (b.departureDate !== dateStr) return false;
+                const bMin = toMinutes(b.departureTime);
+                if (bMin === null) return false;
+                return Math.abs(bMin - targetMin) < 120;
+            }) || null;
+        }
+
+        function updateCalculation() {
+            syncDateBounds();
+            const origin = originInput.value.trim() || 'Origen';
+            const destination = destinationInput.value.trim() || 'Destino';
+            const baseKm = parseFloat(kmInput.value) || 0;
+            const rate = parseFloat(config.rate) || 0;
+            const totalKm = isRoundTrip ? baseKm * 2 : baseKm;
+            const totalUsd = totalKm * rate;
+
+            document.getElementById('headerRateDisplay').textContent = `$${rate.toFixed(2)}`;
+            document.getElementById('summaryRoute').textContent = `${origin} → ${destination}`;
+            document.getElementById('summaryMode').textContent = isRoundTrip ? 'Ida y Vuelta' : 'Solo Ida';
+
+            const depDate = departureDateInput.value || '—';
+            const depTime = departureTimeInput.value || '';
+            const effectiveReturnDate = isRoundTrip ? (returnDateInput.value || departureDateInput.value) : '';
+            const scheduleText = isRoundTrip && effectiveReturnDate
+                ? (effectiveReturnDate === depDate
+                    ? `${depDate} ${depTime} · Ida y vuelta mismo día`
+                    : `${depDate} ${depTime} · Vuelta ${effectiveReturnDate} ${returnTimeInput.value || ''}`.trim())
+                : `${depDate} ${depTime}`.trim();
+            document.getElementById('summarySchedule').textContent = scheduleText;
+
+            document.getElementById('summaryKm').textContent = `${totalKm.toFixed(1)} km`;
+            document.getElementById('summaryRate').textContent = `$${rate.toFixed(2)}`;
+            document.getElementById('summaryTotal').textContent = `$${totalUsd.toFixed(2)}`;
+
+            const bsEl = document.getElementById('summaryBs');
+            if (config.bcvRate > 0) {
+                bsEl.textContent = `≈ Bs. ${(totalUsd * config.bcvRate).toFixed(2)} (BCV ${config.bcvRate.toFixed(2)})`;
+            } else {
+                bsEl.textContent = 'Tasa BCV no configurada';
+            }
+
+            const conflict = checkConflict(departureDateInput.value, departureTimeInput.value);
+            if (conflict) {
+                conflictAlert.textContent = `Horario ocupado o muy cercano (${conflict.departureDate} ${conflict.departureTime}).`;
+                conflictAlert.classList.remove('hidden');
+            } else {
+                conflictAlert.classList.add('hidden');
+            }
+        }
+
+        function renderSplitCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            const label = document.getElementById('calendarMonthLabel');
+            const prevBtn = document.getElementById('prevMonthBtn');
+            const todayIso = getTodayIso();
+            const currentMonthStart = getCurrentMonthStart();
+
+            const year = calendarCursor.getFullYear();
+            const month = calendarCursor.getMonth();
+            label.textContent = calendarCursor.toLocaleDateString('es-VE', { month: 'long', year: 'numeric' });
+            prevBtn.disabled = calendarCursor <= currentMonthStart;
+
+            grid.innerHTML = '';
+            const firstDay = new Date(year, month, 1);
+            const startOffset = (firstDay.getDay() + 6) % 7;
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const depIso = departureDateInput.value;
+            const retIso = isRoundTrip ? (returnDateInput.value || depIso) : '';
+
+            updateCalendarHint();
+
+            for (let i = 0; i < startOffset; i++) {
+                grid.appendChild(document.createElement('div'));
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const col = (startOffset + day - 1) % 7;
+                const isDarkSide = col <= 2;
+                const isPast = iso < todayIso;
+                const isDeparture = iso === depIso && !isPast;
+                const isReturn = isRoundTrip && iso === retIso && !isPast;
+                const isInRange = isRoundTrip && depIso && retIso && depIso < retIso && iso > depIso && iso < retIso && !isPast;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = String(day);
+                btn.disabled = isPast;
+                btn.className = [
+                    'h-9 rounded-xl text-xs font-bold transition border relative',
+                    isDarkSide
+                        ? 'bg-slate-950/90 text-white border-slate-700/80 hover:border-emerald-400'
+                        : 'bg-white/95 text-slate-900 border-slate-300 hover:border-emerald-500',
+                    isPast ? 'opacity-30 cursor-not-allowed pointer-events-none line-through' : '',
+                    isInRange ? 'ring-1 ring-emerald-400/50 bg-emerald-500/20' : '',
+                    isDeparture ? 'ring-2 ring-emerald-400 border-emerald-400' : '',
+                    isReturn ? 'ring-2 ring-blue-400 border-blue-400' : ''
+                ].join(' ');
+
+                btn.addEventListener('click', () => {
+                    if (isPast) return;
+
+                    if (!isRoundTrip) {
+                        departureDateInput.value = iso;
+                        calendarSelectionStep = 'departure';
+                    } else if (calendarSelectionStep === 'departure') {
+                        departureDateInput.value = iso;
+                        returnDateInput.value = iso;
+                        calendarSelectionStep = 'return';
+                        showToast('Ida seleccionada. Ahora elige la vuelta o deja el mismo día.');
+                    } else {
+                        if (iso < departureDateInput.value) {
+                            returnDateInput.value = departureDateInput.value;
+                            departureDateInput.value = iso;
+                        } else {
+                            returnDateInput.value = iso;
+                        }
+                        calendarSelectionStep = 'departure';
+                    }
+
+                    renderSplitCalendar();
+                    updateCalculation();
+                });
+                grid.appendChild(btn);
+            }
+        }
+
+        async function calculateRoadDistance() {
+            const origin = originInput.value.trim();
+            const destination = destinationInput.value.trim();
+            if (!origin || !destination) return;
+
+            routeStatus.textContent = 'Calculando distancia por carretera...';
+            try {
+                const geocode = async (q) => {
+                    const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q + ', Venezuela')}`;
+                    const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+                    const data = await res.json();
+                    return data && data[0] ? { lat: data[0].lat, lon: data[0].lon } : null;
+                };
+
+                const [a, b] = await Promise.all([geocode(origin), geocode(destination)]);
+                if (!a || !b) {
+                    routeStatus.textContent = 'No se pudo ubicar una de las direcciones. Intenta con más detalle.';
+                    return;
+                }
+
+                const routeUrl = `https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=false`;
+                const rRes = await fetch(routeUrl);
+                const rData = await rRes.json();
+                const meters = rData?.routes?.[0]?.distance;
+                if (!meters) {
+                    routeStatus.textContent = 'No se encontró ruta por carretera.';
+                    return;
+                }
+
+                const km = Number((meters / 1000).toFixed(1));
+                kmInput.value = km;
+                routeStatus.textContent = `Ruta calculada: ${km} km por carretera.`;
+                updateCalculation();
+            } catch {
+                routeStatus.textContent = 'Error de red al calcular la ruta.';
+            }
+        }
+
+        function scheduleAutoRouteCalc() {
+            clearTimeout(routeTimer);
+            const origin = originInput.value.trim();
+            const destination = destinationInput.value.trim();
+            if (origin.length < 3 || destination.length < 3) return;
+            routeTimer = setTimeout(calculateRoadDistance, 750);
+        }
+
+        async function fetchBcvRate(silent = false) {
+            try {
+                const res = await fetch('https://ve.dolarapi.com/v1/dolares/oficial');
+                const data = await res.json();
+                const rate = Number(data?.promedio || data?.venta || 0);
+                if (rate > 0) {
+                    config.bcvRate = rate;
+                    saveConfig(config);
+                    document.getElementById('ownerBcvInput').value = rate.toFixed(2);
+                    updateCalculation();
+                    if (!silent) showToast(`Tasa BCV actualizada: Bs. ${rate.toFixed(2)}`);
+                }
+            } catch {
+                if (!silent) showToast('No se pudo consultar la tasa BCV automáticamente.');
+            }
+        }
+
+        // Vista Dueño
+        function renderOwnerPresets() {
+            const list = document.getElementById('ownerPresetsList');
+            if (!list) return;
+            if (!config.presets.length) {
+                list.innerHTML = '<p class="text-xs text-slate-400">No hay destinos populares guardados.</p>';
+                return;
+            }
+            list.innerHTML = config.presets.map((p, idx) => {
+                const name = typeof p === 'string' ? p : p.name;
+                return `
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 rounded-xl border border-slate-800 bg-slate-900 p-2.5">
+                    <input data-preset-name="${idx}" type="text" value="${String(name).replace(/"/g, '&quot;')}"
+                        class="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white">
+                    <div class="flex gap-2">
+                        <button type="button" data-save-preset="${idx}" class="rounded-lg bg-emerald-500/20 border border-emerald-500/40 px-3 py-1.5 text-xs font-semibold text-emerald-300">
+                            Guardar
+                        </button>
+                        <button type="button" data-delete-preset="${idx}" class="rounded-lg bg-rose-500/20 border border-rose-500/40 px-3 py-1.5 text-xs font-semibold text-rose-300">
+                            Eliminar
+                        </button>
+                    </div>
+                </div>
+            `;
+            }).join('');
+
+            list.querySelectorAll('[data-save-preset]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.dataset.savePreset);
+                    const nameEl = list.querySelector(`[data-preset-name="${idx}"]`);
+                    const name = (nameEl?.value || '').trim();
+                    if (!name) {
+                        showToast('Escribe un nombre de destino válido.');
+                        return;
+                    }
+                    config.presets[idx] = { name };
+                    saveConfig(config);
+                    renderPresets();
+                    renderOwnerPresets();
+                    showToast('Destino actualizado.');
+                });
+            });
+
+            list.querySelectorAll('[data-delete-preset]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.dataset.deletePreset);
+                    config.presets.splice(idx, 1);
+                    saveConfig(config);
+                    renderPresets();
+                    renderOwnerPresets();
+                    showToast('Destino eliminado.');
+                });
+            });
+        }
+
+        function openOwnerPanel() {
+            publicView.classList.add('hidden');
+            ownerPanel.classList.remove('hidden');
+            document.getElementById('ownerRateInput').value = config.rate;
+            document.getElementById('ownerPhoneInput').value = config.phone;
+            document.getElementById('ownerBcvInput').value = config.bcvRate || '';
+            renderOwnerPresets();
+            renderBookingsHistory();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openPublicView() {
+            ownerPanel.classList.add('hidden');
+            publicView.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderBookingsHistory() {
+            const container = document.getElementById('bookingsHistory');
+            if (!bookings.length) {
+                container.innerHTML = '<p class="text-xs text-slate-400">No hay reservas registradas todavía.</p>';
+                return;
+            }
+            container.innerHTML = bookings.map(b => {
+                const originEnc = encodeURIComponent(b.origin || 'Guacara');
+                const destEnc = encodeURIComponent(b.destination || 'Valencia');
+                const pickupUrl = `https://www.google.com/maps/dir/?api=1&destination=${originEnc}`;
+                const dropoffUrl = `https://www.google.com/maps/dir/?api=1&origin=${originEnc}&destination=${destEnc}`;
+                return `
+                    <div class="rounded-2xl border border-slate-800 bg-slate-950 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <div class="text-xs space-y-1">
+                            <p class="font-bold text-white text-sm">${b.origin} → ${b.destination} <span class="text-emerald-400">($${Number(b.totalUsd || 0).toFixed(2)})</span></p>
+                            <p class="text-slate-400">${b.departureDate} ${b.departureTime} · ${b.mode} · ${b.km} km</p>
+                        </div>
+                        <div class="flex gap-2 shrink-0">
+                            <a href="${pickupUrl}" target="_blank" rel="noopener" class="rounded-lg bg-emerald-500/15 border border-emerald-500/30 px-3 py-1.5 text-xs font-semibold text-emerald-300">Ir a recoger</a>
+                            <a href="${dropoffUrl}" target="_blank" rel="noopener" class="rounded-lg bg-blue-500/15 border border-blue-500/30 px-3 py-1.5 text-xs font-semibold text-blue-300">Ir a destino</a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // PIN modal (sin revelar el PIN)
+        const pinModal = document.getElementById('pinModal');
+        const pinInput = document.getElementById('pinInput');
+        const pinError = document.getElementById('pinError');
+        const vipTrigger = document.getElementById('vipTrigger');
+
+        function openPinModal() {
+            pinError.classList.add('hidden');
+            pinInput.value = '';
+            pinModal.classList.remove('hidden');
+            setTimeout(() => pinInput.focus(), 60);
+        }
+
+        vipTrigger.addEventListener('click', () => {
+            vipTapCount += 1;
+            clearTimeout(vipTapTimer);
+            vipTapTimer = setTimeout(() => { vipTapCount = 0; }, 1200);
+            if (vipTapCount >= 3) {
+                vipTapCount = 0;
+                openPinModal();
+            }
+        });
+
+        vipTrigger.addEventListener('touchstart', () => {
+            longPressTimer = setTimeout(openPinModal, 700);
+        }, { passive: true });
+        vipTrigger.addEventListener('touchend', () => clearTimeout(longPressTimer));
+
+        document.getElementById('cancelPinBtn').addEventListener('click', () => pinModal.classList.add('hidden'));
+        document.getElementById('submitPinBtn').addEventListener('click', () => {
+            if (pinInput.value.trim() === String(config.pin || '1234')) {
+                pinModal.classList.add('hidden');
+                openOwnerPanel();
+            } else {
+                pinError.classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('backToPublicBtn').addEventListener('click', openPublicView);
+
+        document.getElementById('addPresetBtn').addEventListener('click', () => {
+            const nameInput = document.getElementById('newPresetName');
+            const name = nameInput.value.trim();
+            if (!name) {
+                showToast('Escribe el nombre del destino.');
+                return;
+            }
+            config.presets.push({ name });
+            saveConfig(config);
+            nameInput.value = '';
+            renderPresets();
+            renderOwnerPresets();
+            showToast('Destino agregado.');
+        });
+
+        document.getElementById('saveOwnerBtn').addEventListener('click', () => {
+            const nextRate = parseFloat(document.getElementById('ownerRateInput').value);
+            const nextPhone = document.getElementById('ownerPhoneInput').value.trim();
+            const nextBcv = parseFloat(document.getElementById('ownerBcvInput').value);
+            if (nextRate > 0) config.rate = nextRate;
+            if (nextPhone) config.phone = nextPhone.replace(/\D/g, '');
+            config.bcvRate = Number.isFinite(nextBcv) && nextBcv > 0 ? nextBcv : 0;
+            saveConfig(config);
+            updateCalculation();
+            showToast('Configuración guardada.');
+        });
+
+        document.getElementById('fetchBcvBtn').addEventListener('click', () => fetchBcvRate(false));
+
+        document.getElementById('exportCsvBtn').addEventListener('click', () => {
+            const rows = [
+                ['Fecha', 'Hora', 'Origen', 'Destino', 'Modalidad', 'KM', 'Total USD'],
+                ...bookings.map(b => [b.departureDate, b.departureTime, b.origin, b.destination, b.mode, b.km, b.totalUsd])
+            ];
+            const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'reservas_van_foton.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        // Eventos calculadora
+        oneWayBtn.addEventListener('click', () => {
+            isRoundTrip = false;
+            calendarSelectionStep = 'departure';
+            returnFields.classList.add('hidden');
+            returnFields.classList.remove('grid');
+            oneWayBtn.className = 'rounded-xl border border-blue-500 bg-blue-500/15 py-3 px-4 text-sm font-semibold text-blue-300 transition flex items-center justify-center gap-2';
+            roundTripBtn.className = 'rounded-xl border border-slate-700 bg-slate-950 py-3 px-4 text-sm font-semibold text-slate-400 hover:text-white transition flex items-center justify-center gap-2';
+            renderSplitCalendar();
+            updateCalculation();
+        });
+
+        roundTripBtn.addEventListener('click', () => {
+            isRoundTrip = true;
+            returnFields.classList.remove('hidden');
+            returnFields.classList.add('grid');
+            if (!returnDateInput.value) returnDateInput.value = departureDateInput.value;
+            calendarSelectionStep = 'return';
+            roundTripBtn.className = 'rounded-xl border border-blue-500 bg-blue-500/15 py-3 px-4 text-sm font-semibold text-blue-300 transition flex items-center justify-center gap-2';
+            oneWayBtn.className = 'rounded-xl border border-slate-700 bg-slate-950 py-3 px-4 text-sm font-semibold text-slate-400 hover:text-white transition flex items-center justify-center gap-2';
+            renderSplitCalendar();
+            updateCalculation();
+        });
+
+        document.getElementById('clearCalendarDatesBtn').addEventListener('click', () => {
+            const todayIso = getTodayIso();
+            departureDateInput.value = todayIso;
+            returnDateInput.value = isRoundTrip ? todayIso : '';
+            calendarSelectionStep = isRoundTrip ? 'return' : 'departure';
+            renderSplitCalendar();
+            updateCalculation();
+        });
+
+        document.getElementById('prevMonthBtn').addEventListener('click', () => {
+            const prev = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() - 1, 1);
+            if (prev >= getCurrentMonthStart()) {
+                calendarCursor = prev;
+                renderSplitCalendar();
+            }
+        });
+
+        document.getElementById('nextMonthBtn').addEventListener('click', () => {
+            calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() + 1, 1);
+            renderSplitCalendar();
+        });
+
+        originInput.addEventListener('input', () => {
+            updateCalculation();
+            scheduleAutoRouteCalc();
+        });
+
+        destinationInput.addEventListener('input', () => {
+            updateCalculation();
+            scheduleAutoRouteCalc();
+        });
+
+        document.getElementById('calcRouteBtn').addEventListener('click', calculateRoadDistance);
+
+        document.getElementById('gpsBtn').addEventListener('click', () => {
+            if (!navigator.geolocation) {
+                showToast('GPS no disponible en este dispositivo.');
+                return;
+            }
+            routeStatus.textContent = 'Obteniendo ubicación GPS...';
+            navigator.geolocation.getCurrentPosition(async (pos) => {
+                try {
+                    const { latitude, longitude } = pos.coords;
+                    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
+                    const data = await res.json();
+                    const place = data?.address?.suburb || data?.address?.city || data?.address?.town || 'Ubicación actual';
+                    originInput.value = place;
+                    updateCalculation();
+                    calculateRoadDistance();
+                } catch {
+                    routeStatus.textContent = 'No se pudo convertir el GPS a dirección.';
+                }
+            }, () => {
+                routeStatus.textContent = 'Permiso de ubicación denegado.';
+            });
+        });
+
+        [departureDateInput, departureTimeInput, returnDateInput, returnTimeInput].forEach(el => {
+            el.addEventListener('change', () => {
+                renderSplitCalendar();
+                updateCalculation();
+            });
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            clearTimeout(routeTimer);
+            originInput.value = 'Guacara';
+            destinationInput.value = '';
+            kmInput.value = 0;
+            departureDateInput.value = getTodayIso();
+            returnDateInput.value = '';
+            calendarSelectionStep = 'departure';
+            routeStatus.textContent = 'Campos limpiados.';
+            oneWayBtn.click();
+        });
+
+        function buildQuoteMessage() {
+            const origin = originInput.value.trim() || 'Origen';
+            const destination = destinationInput.value.trim() || 'Destino';
+            const baseKm = parseFloat(kmInput.value) || 0;
+            const totalKm = isRoundTrip ? baseKm * 2 : baseKm;
+            const totalUsd = totalKm * config.rate;
+            const mode = isRoundTrip ? 'Ida y Vuelta' : 'Solo Ida';
+            const effectiveReturnDate = isRoundTrip ? (returnDateInput.value || departureDateInput.value) : '';
+            const schedule = isRoundTrip && effectiveReturnDate
+                ? (effectiveReturnDate === departureDateInput.value
+                    ? `${departureDateInput.value} ${departureTimeInput.value} (ida y vuelta mismo día)`
+                    : `${departureDateInput.value} ${departureTimeInput.value} (vuelta ${effectiveReturnDate} ${returnTimeInput.value})`)
+                : `${departureDateInput.value} ${departureTimeInput.value}`;
+
+            let msg = `Hola, quiero reservar la Van Foton VIP:\n\n` +
+                `• Ruta: ${origin} → ${destination}\n` +
+                `• Modalidad: ${mode}\n` +
+                `• Fecha/Hora: ${schedule}\n` +
+                `• Distancia: ${totalKm.toFixed(1)} km ($${config.rate.toFixed(2)}/km)\n` +
+                `• Total estimado: $${totalUsd.toFixed(2)}`;
+            if (config.bcvRate > 0) {
+                msg += ` (≈ Bs. ${(totalUsd * config.bcvRate).toFixed(2)})`;
+            }
+            return msg;
+        }
+
+        document.getElementById('copyBtn').addEventListener('click', () => {
+            const ta = document.createElement('textarea');
+            ta.value = buildQuoteMessage();
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('Cotización copiada al portapapeles.');
+        });
+
+        document.getElementById('whatsappBtn').addEventListener('click', async () => {
+            if (isSubmittingBooking) return;
+            isSubmittingBooking = true;
+
+            try {
+                const dateStr = departureDateInput.value;
+                const timeStr = departureTimeInput.value;
+
+                if (cloudDb && dateStr) {
+                    const snap = await getDocs(query(collection(cloudDb, 'bookings'), where('departureDate', '==', dateStr)));
+                    const targetMin = toMinutes(timeStr);
+                    const cloudConflict = snap.docs.some(d => {
+                        const data = d.data();
+                        const bMin = toMinutes(data.departureTime);
+                        return targetMin !== null && bMin !== null && Math.abs(bMin - targetMin) < 120;
+                    });
+                    if (cloudConflict) {
+                        showToast('Esta fecha y hora ya están reservadas.');
+                        return;
+                    }
+                } else if (checkConflict(dateStr, timeStr)) {
+                    showToast('Esta fecha y hora ya están reservadas.');
+                    return;
+                }
+
+                const baseKm = parseFloat(kmInput.value) || 0;
+                const totalKm = isRoundTrip ? baseKm * 2 : baseKm;
+                const entry = {
+                    origin: originInput.value.trim() || 'Guacara',
+                    destination: destinationInput.value.trim() || 'Destino',
+                    mode: isRoundTrip ? 'Ida y Vuelta' : 'Solo Ida',
+                    departureDate: dateStr,
+                    departureTime: timeStr,
+                    returnDate: isRoundTrip ? (returnDateInput.value || dateStr) : '',
+                    returnTime: isRoundTrip ? returnTimeInput.value : '',
+                    km: totalKm,
+                    totalUsd: totalKm * config.rate,
+                    createdAt: Date.now()
+                };
+
+                bookings = [entry, ...bookings].slice(0, 100);
+                saveLocalBookings(bookings);
+                renderBookingsHistory();
+
+                if (cloudDb) {
+                    await addDoc(collection(cloudDb, 'bookings'), entry);
+                }
+
+                const url = `https://wa.me/${config.phone}?text=${encodeURIComponent(buildQuoteMessage())}`;
+                window.open(url, '_blank');
+            } finally {
+                isSubmittingBooking = false;
+            }
+        });
+
+        async function initCloudBookings() {
+            const badge = document.getElementById('liveSyncBadge');
+            let firebaseConfig = null;
+
+            if (typeof window.__firebase_config === 'string' && window.__firebase_config.trim()) {
+                try { firebaseConfig = JSON.parse(window.__firebase_config); } catch {}
+            } else if (FIREBASE_FALLBACK_CONFIG.apiKey && FIREBASE_FALLBACK_CONFIG.projectId) {
+                firebaseConfig = FIREBASE_FALLBACK_CONFIG;
+            }
+
+            if (!firebaseConfig) {
+                badge.textContent = 'Sincronización local';
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                cloudDb = getFirestore(app);
+                badge.textContent = 'En vivo · Nube activa';
+
+                const q = query(collection(cloudDb, 'bookings'), orderBy('createdAt', 'desc'));
+                onSnapshot(q, (snap) => {
+                    bookings = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    saveLocalBookings(bookings);
+                    renderBookingsHistory();
+                    updateCalculation();
+                });
+            } catch {
+                badge.textContent = 'Sincronización local';
+            }
+        }
+
+        // Inicialización
+        syncDateBounds();
+        renderPresets();
+        renderSplitCalendar();
+        updateCalculation();
+        renderBookingsHistory();
+        initCloudBookings();
+        if (!config.bcvRate) {
+            fetchBcvRate(true);
+        }
+    </script>
+</body>
+</html>
