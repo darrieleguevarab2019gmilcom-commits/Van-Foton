@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transporte Ejecutivo VIP | Van Foton</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f3f4f6;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.22), transparent 45%),
+                        radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.14), transparent 45%);
+        }
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-blue-500 selection:text-white">
+
+    <!-- ==================== VISTA PÚBLICA (CLIENTES) ==================== -->
+    <div id="publicView" class="max-w-4xl mx-auto px-4 py-6 sm:py-10">
+
+        <!-- Header / Portada -->
+        <header class="hero-gradient relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/90 p-5 sm:p-10 shadow-2xl mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 rounded-full bg-blue-500/15 border border-blue-400/30 px-3.5 py-1 text-xs font-semibold text-blue-300 mb-4">
+                        <i class="ph-fill ph-sparkle text-blue-400"></i>
+                        Servicio Privado & Ejecutivo
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                        Van Foton <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">VIP</span>
+                    </h1>
+                    <p class="mt-2 text-slate-300 text-sm sm:text-base max-w-xl">
+                        Traslados seguros, cómodos y con total privacidad a nivel regional y nacional. Cotiza tu viaje en segundos según la distancia.
+                    </p>
+                </div>
+                <div class="flex sm:flex-col items-center sm:items-end gap-2 bg-slate-950/60 border border-slate-800 rounded-2xl p-4 shrink-0">
+                    <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Tarifa Base</span>
+                    <div class="flex items-baseline gap-1">
+                        <span id="headerRateDisplay" class="text-3xl font-extrabold text-emerald-400">$1.50</span>
+                        <span class="text-sm text-slate-400 font-medium">/ km</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjetas de Comodidades / Servicios Incluidos -->
+            <div id="servicesGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mt-7">
+                <div class="flex items-center gap-2 sm:gap-3 rounded-2xl bg-slate-950/70 border border-slate-800/80 p-2.5 sm:p-3.5 min-w-0">
+                    <div class="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400">
+                        <i class="ph-bold ph-wifi-high text-base sm:text-xl"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[12.5px] sm:text-sm font-bold text-white leading-tight truncate">Starlink</p>
+                        <p class="text-[10.5px] sm:text-xs text-slate-400 leading-tight">Wi-Fi satelital</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3 rounded-2xl bg-slate-950/70 border border-slate-800/80 p-2.5 sm:p-3.5 min-w-0">
+                    <div class="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
+                        <i class="ph-bold ph-snowflake text-base sm:text-xl"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[12.5px] sm:text-sm font-bold text-white leading-tight truncate">Aire Full</p>
+                        <p class="text-[10.5px] sm:text-xs text-slate-400 leading-tight">Ambiente frío</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3 rounded-2xl bg-slate-950/70 border border-slate-800/80 p-2.5 sm:p-3.5 min-w-0">
+                    <div class="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-purple-500/15 text-purple-400">
+                        <i class="ph-bold ph-shield-check text-base sm:text-xl"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[12px] sm:text-sm font-bold text-white leading-tight">Polarizados</p>
+                        <p class="text-[10.5px] sm:text-xs text-slate-400 leading-tight">Full privacidad</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3 rounded-2xl bg-slate-950/70 border border-slate-800/80 p-2.5 sm:p-3.5 min-w-0">
+                    <div class="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+                        <i class="ph-bold ph-armchair text-base sm:text-xl"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[12.5px] sm:text-sm font-bold text-white leading-tight truncate">Confort VIP</p>
+                        <p class="text-[10.5px] sm:text-xs text-slate-400 leading-tight">100% privado</p>
+                    </div>
+                </div>
+
+                <div id="alexaServiceCard" class="hidden col-span-2 sm:col-span-4 flex items-center gap-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 p-3">
+                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-amber-400">
+                        <i class="ph-bold ph-speaker-hifi text-lg"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-white leading-tight">Audio & Alexa a Bordo</p>
+                        <p class="text-xs text-amber-200/80">Música y ambiente personalizado en la parte trasera</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sección Principal: Calculadora + Resumen -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- Panel Izquierdo: Datos del Viaje -->
+            <section class="lg:col-span-7 rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-xl">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="ph-fill ph-calculator text-blue-400"></i>
+                        Calcula tu Viaje
+                    </h2>
+                    <button id="resetBtn" type="button" class="text-xs font-medium text-slate-400 hover:text-white transition flex items-center gap-1">
+                        <i class="ph ph-arrow-counter-clockwise"></i> Limpiar
+                    </button>
+                </div>
+
+                <div class="space-y-5">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                            Rutas frecuentes (clic para llenar km)
+                        </label>
+                        <div id="presetRoutesContainer" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <label for="origin" class="block text-sm font-medium text-slate-300">Origen</label>
+                                <button id="gpsOriginBtn" type="button"
+                                    class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    <i class="ph-bold ph-crosshair"></i> Mi ubicación
+                                </button>
+                            </div>
+                            <div class="relative">
+                                <i class="ph-fill ph-map-pin text-emerald-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input id="origin" type="text" placeholder="Ej. Guacara" value="Guacara"
+                                    class="w-full rounded-xl border border-slate-700 bg-slate-950 pl-10 pr-4 py-3 text-sm text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+                            </div>
+                            <p id="gpsStatusText" class="text-[10.5px] text-slate-500 mt-1">GPS opcional para autocompletar punto de recogida.</p>
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <label for="destination" class="block text-sm font-medium text-slate-300">Destino</label>
+                                <span class="text-[10.5px] text-slate-500">Punto de llegada</span>
+                            </div>
+                            <div class="relative">
+                                <i class="ph-fill ph-flag-checkered text-blue-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input id="destination" type="text" placeholder="¿A dónde vamos?" value="Viaje corto / Zona local"
+                                    class="w-full rounded-xl border border-slate-700 bg-slate-950 pl-10 pr-4 py-3 text-sm text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Distancia bloqueada -->
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <label for="kmInput" class="block text-sm font-medium text-slate-300">
+                                Distancia estimada (Kilómetros)
+                            </label>
+                            <span id="routeStatus" class="text-[11px] font-medium text-blue-300">Listo</span>
+                        </div>
+                        <div class="relative">
+                            <i class="ph-bold ph-path text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input id="kmInput" type="number" min="0" step="0.5" value="10" disabled
+                                class="w-full rounded-xl border border-slate-700 bg-slate-950/80 pl-10 pr-24 py-3 text-lg font-bold text-white cursor-not-allowed select-none focus:outline-none">
+                            <span id="kmBadge" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 bg-slate-900 border border-slate-800 rounded-lg px-2 py-0.5">Bloqueado</span>
+                        </div>
+                        <div class="mt-2 flex items-center justify-between gap-2">
+                            <p class="text-[11px] text-slate-400">No editable por el cliente (calculado por ruta).</p>
+                            <button id="calcRouteBtn" type="button" class="text-xs font-semibold text-blue-400 hover:text-blue-300 transition">
+                                Calcular ruta
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Modalidad</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" id="oneWayBtn"
+                                class="trip-type-btn rounded-xl border border-blue-500 bg-blue-500/15 py-3 px-4 text-sm font-semibold text-blue-300 transition flex items-center justify-center gap-2">
+                                <i class="ph-bold ph-arrow-right"></i> Solo Ida
+                            </button>
+                            <button type="button" id="roundTripBtn"
+                                class="trip-type-btn rounded-xl border border-slate-700 bg-slate-950 py-3 px-4 text-sm font-semibold text-slate-400 hover:text-white transition flex items-center justify-center gap-2">
+                                <i class="ph-bold ph-arrows-left-right"></i> Ida y Vuelta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel Derecho: Resumen de Cotización -->
+            <aside class="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-900 to-slate-950 p-6 shadow-xl">
+                <div>
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2 mb-5">
+                        <i class="ph-fill ph-receipt text-emerald-400"></i>
+                        Resumen de Cotización
+                    </h2>
+
+                    <div class="space-y-3 rounded-2xl bg-slate-950/80 border border-slate-800/80 p-4 text-sm">
+                        <div class="flex justify-between gap-2">
+                            <span class="text-slate-400">Ruta</span>
+                            <span id="summaryRoute" class="font-semibold text-white text-right">Guacara → Viaje corto / Zona local</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Modalidad</span>
+                            <span id="summaryMode" class="font-semibold text-blue-300">Solo Ida</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Distancia a cobrar</span>
+                            <span id="summaryKm" class="font-semibold text-white">10 km</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Tarifa por km</span>
+                            <span id="summaryRate" class="font-semibold text-white">$1.50</span>
+                        </div>
+                        <div class="border-t border-slate-800 pt-3 mt-3 flex justify-between items-baseline">
+                            <span class="text-base font-bold text-slate-200">Total estimado</span>
+                            <div class="text-right">
+                                <span id="summaryTotal" class="block text-3xl font-extrabold text-emerald-400">$15.00</span>
+                                <span id="summaryTotalBs" class="block text-xs font-semibold text-amber-300">Bs. 0.00 (BCV)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 rounded-xl bg-blue-500/10 border border-blue-500/20 p-3.5 text-xs text-blue-200 flex items-start gap-2.5">
+                        <i class="ph-fill ph-info text-blue-400 text-base shrink-0 mt-0.5"></i>
+                        <p id="summaryInfoText">
+                            Incluye servicio privado en <strong>Van Foton</strong> con <strong>aire acondicionado full</strong>, <strong>vidrios polarizados</strong> y conectividad <strong>Starlink</strong> (según disponibilidad de ruta).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-6 space-y-3">
+                    <button id="whatsappBtn" type="button"
+                        class="w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-extrabold py-3.5 px-4 transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20">
+                        <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+                        Reservar por WhatsApp
+                    </button>
+                    <button id="copyBtn" type="button"
+                        class="w-full rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-white font-semibold py-3 px-4 transition flex items-center justify-center gap-2 text-sm">
+                        <i class="ph-bold ph-copy"></i>
+                        Copiar cotización
+                    </button>
+                </div>
+
+                <div id="toast" class="hidden mt-3 text-center text-xs font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-lg py-2">
+                    ¡Cotización copiada al portapapeles!
+                </div>
+            </aside>
+        </div>
+
+        <footer class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 border-t border-slate-800/60 pt-5">
+            <span>* Los precios son referenciales y pueden ajustarse según tiempo de espera o peajes.</span>
+            <button id="openOwnerModalBtn" type="button" class="text-slate-600 hover:text-slate-300 transition flex items-center gap-1.5">
+                <i class="ph ph-lock-key"></i> Acceso dueño
+            </button>
+        </footer>
+    </div>
+
+    <!-- ==================== MODAL DE PIN ==================== -->
+    <div id="pinModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="w-full max-w-xs rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="ph-fill ph-shield-check text-blue-400"></i> Panel Privado
+                </h3>
+                <button id="closePinModalBtn" type="button" class="text-slate-400 hover:text-white">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-400 mb-3">Ingresa el PIN de dueño para editar tarifas y rutas.</p>
+            <input id="pinInput" type="password" inputmode="numeric" placeholder="Ingresa tu PIN"
+                class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-center text-lg font-bold tracking-widest text-white focus:border-blue-500 focus:outline-none">
+            <p id="pinError" class="hidden text-xs text-rose-400 mt-2 text-center">PIN incorrecto</p>
+            <button id="submitPinBtn" type="button"
+                class="mt-4 w-full rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 text-sm transition">
+                Entrar al Panel
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== PANEL DE DUEÑO (PRIVADO) ==================== -->
+    <div id="ownerView" class="hidden max-w-4xl mx-auto px-4 py-6 sm:py-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 bg-amber-500/15 border border-amber-500/30 rounded-full px-3 py-1 mb-2">
+                    <i class="ph-fill ph-crown"></i> Modo Dueño Activo
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Panel de Administración</h1>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="backToPublicBtn" type="button"
+                    class="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-2.5 text-sm transition flex items-center gap-2">
+                    <i class="ph-bold ph-eye"></i> Ver vista pública
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <section class="rounded-3xl border border-slate-800 bg-slate-900 p-6 space-y-4">
+                <h2 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="ph-fill ph-gear text-blue-400"></i> Configuración General
+                </h2>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">Tarifa por Kilómetro ($)</label>
+                    <input id="adminRate" type="number" min="0.1" step="0.25"
+                        class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-white font-bold focus:border-blue-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <label class="block text-xs font-medium text-slate-400">Tasa BCV (Bs. por $)</label>
+                        <button id="fetchBcvBtn" type="button" class="text-[11px] font-semibold text-emerald-400 hover:underline">
+                            Actualizar BCV
+                        </button>
+                    </div>
+                    <input id="adminBcvRate" type="number" min="1" step="0.01" placeholder="Ej: 52.40"
+                        class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-amber-300 font-bold focus:border-blue-500 focus:outline-none">
+                    <p id="bcvStatusText" class="text-[11px] text-slate-500 mt-1">Respaldo manual activo si no responde la fuente en vivo.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">Google Maps API Key (opcional)</label>
+                    <input id="adminMapsKey" type="text" placeholder="Vacío = usa enrutador vial gratis"
+                        class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-white text-xs focus:border-blue-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">Número de WhatsApp (con código país, sin +)</label>
+                    <input id="adminPhone" type="text" placeholder="Ej: 584121328381"
+                        class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-white font-medium focus:border-blue-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">Nuevo PIN de acceso</label>
+                    <input id="adminPin" type="text" placeholder="Ej: 1234"
+                        class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-white font-medium focus:border-blue-500 focus:outline-none">
+                </div>
+
+                <label class="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 cursor-pointer">
+                    <div>
+                        <p class="text-sm font-semibold text-white">Activar extra Alexa / Audio</p>
+                        <p class="text-xs text-slate-400">Muestra el servicio en la vista de clientes</p>
+                    </div>
+                    <input id="adminAlexa" type="checkbox" class="h-5 w-5 accent-emerald-500 rounded">
+                </label>
+
+                <label class="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 cursor-pointer">
+                    <div>
+                        <p class="text-sm font-semibold text-white">Permitir edición manual de KM</p>
+                        <p class="text-xs text-slate-400">Solo para emergencias si falla el GPS/mapa</p>
+                    </div>
+                    <input id="adminAllowManualKm" type="checkbox" class="h-5 w-5 accent-blue-500 rounded">
+                </label>
+
+                <div class="flex gap-2 pt-2">
+                    <button id="saveAdminBtn" type="button"
+                        class="flex-1 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 text-sm transition">
+                        Guardar Cambios
+                    </button>
+                    <button id="restoreDefaultsBtn" type="button"
+                        class="rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-4 py-2.5 text-xs transition">
+                        Restaurar
+                    </button>
+                </div>
+                <p id="adminSavedToast" class="hidden text-center text-xs font-semibold text-emerald-400">¡Cambios guardados y aplicados!</p>
+            </section>
+
+            <section class="rounded-3xl border border-slate-800 bg-slate-900 p-6 flex flex-col">
+                <h2 class="text-base font-bold text-white flex items-center gap-2 mb-4">
+                    <i class="ph-fill ph-map-trifold text-emerald-400"></i> Rutas Rápidas
+                </h2>
+
+                <div class="grid grid-cols-12 gap-2 mb-4">
+                    <input id="newRouteLabel" type="text" placeholder="Nombre corto" class="col-span-5 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                    <input id="newRouteDest" type="text" placeholder="Destino completo" class="col-span-4 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                    <input id="newRouteKm" type="number" placeholder="KM" class="col-span-3 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <button id="addRouteBtn" type="button"
+                    class="w-full mb-4 rounded-xl border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-bold py-2 text-xs transition">
+                    + Agregar Ruta Rápida
+                </button>
+
+                <div id="adminRoutesList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+            </section>
+        </div>
+
+        <section class="mt-6 rounded-3xl border border-slate-800 bg-slate-900 p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <h2 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="ph-fill ph-clock-counter-clockwise text-purple-400"></i> Historial de Cotizaciones (Este dispositivo)
+                </h2>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="exportCsvBtn" type="button"
+                        class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-semibold px-3 py-1.5 text-xs transition flex items-center gap-1.5">
+                        <i class="ph-bold ph-file-csv"></i> Descargar CSV
+                    </button>
+                    <button id="exportTxtBtn" type="button"
+                        class="rounded-xl border border-blue-500/40 bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 font-semibold px-3 py-1.5 text-xs transition flex items-center gap-1.5">
+                        <i class="ph-bold ph-file-text"></i> Descargar TXT
+                    </button>
+                    <button id="clearHistoryBtn" type="button" class="text-xs text-rose-400 hover:underline px-2 py-1">Limpiar historial</button>
+                </div>
+            </div>
+            <div id="historyList" class="space-y-2 text-xs text-slate-300"></div>
+        </section>
+
+        <p class="mt-4 text-center text-[11px] text-slate-500">
+            Nota: La configuración se sincroniza en la nube cuando configuras la URL de Firebase Realtime Database (con respaldo local).
+        </p>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'van_foton_config_v1';
+        const HISTORY_KEY = 'van_foton_history_v1';
+        const FIREBASE_DB_URL = 'https://van-foton-default-rtdb.firebaseio.com';
+
+        const DEFAULT_CONFIG = {
+            rate: 1.5,
+            bcvRate: 50,
+            mapsApiKey: '',
+            allowManualKm: false,
+            phone: '584121328381',
+            pin: '1234',
+            alexaEnabled: false,
+            routes: [
+                { label: 'Local', name: 'Viaje corto / Zona local', km: 10 },
+                { label: 'Valencia', name: 'Guacara - Valencia', km: 25 },
+                { label: 'Aeropuerto', name: 'Guacara - Aeropuerto Arturo Michelena', km: 35 },
+                { label: 'Pto. Cabello', name: 'Guacara - Puerto Cabello', km: 80 },
+                { label: 'Caracas', name: 'Guacara - Caracas', km: 150 }
+            ]
+        };
+
+        function loadConfig() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+                return saved ? { ...DEFAULT_CONFIG, ...saved } : { ...DEFAULT_CONFIG };
+            } catch {
+                return { ...DEFAULT_CONFIG };
+            }
+        }
+
+        function saveConfig(cfg) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+            if (FIREBASE_DB_URL) {
+                const cleanUrl = FIREBASE_DB_URL.replace(/\/+$/, '');
+                fetch(`${cleanUrl}/config.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(cfg)
+                }).catch(() => {});
+            }
+        }
+
+        async function syncConfigFromCloud() {
+            if (!FIREBASE_DB_URL) return;
+            try {
+                const cleanUrl = FIREBASE_DB_URL.replace(/\/+$/, '');
+                const res = await fetch(`${cleanUrl}/config.json`);
+                if (!res.ok) return;
+                const cloudCfg = await res.json();
+                if (cloudCfg && typeof cloudCfg === 'object') {
+                    config = { ...DEFAULT_CONFIG, ...cloudCfg };
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+                    applyConfigToPublic();
+                }
+            } catch {}
+        }
+
+        function loadHistory() {
+            try {
+                return JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveHistoryItem(item) {
+            const list = loadHistory();
+            list.unshift(item);
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 30)));
+        }
+
+        let config = loadConfig();
+        let isRoundTrip = false;
+
+        const publicView = document.getElementById('publicView');
+        const ownerView = document.getElementById('ownerView');
+        const headerRateDisplay = document.getElementById('headerRateDisplay');
+        const alexaServiceCard = document.getElementById('alexaServiceCard');
+        const presetRoutesContainer = document.getElementById('presetRoutesContainer');
+        const originInput = document.getElementById('origin');
+        const destinationInput = document.getElementById('destination');
+        const kmInput = document.getElementById('kmInput');
+        const kmBadge = document.getElementById('kmBadge');
+        const oneWayBtn = document.getElementById('oneWayBtn');
+        const roundTripBtn = document.getElementById('roundTripBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const whatsappBtn = document.getElementById('whatsappBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const toast = document.getElementById('toast');
+        const summaryRoute = document.getElementById('summaryRoute');
+        const summaryMode = document.getElementById('summaryMode');
+        const summaryKm = document.getElementById('summaryKm');
+        const summaryRate = document.getElementById('summaryRate');
+        const summaryTotal = document.getElementById('summaryTotal');
+        const summaryTotalBs = document.getElementById('summaryTotalBs');
+        const summaryInfoText = document.getElementById('summaryInfoText');
+        const routeStatus = document.getElementById('routeStatus');
+        const calcRouteBtn = document.getElementById('calcRouteBtn');
+        const gpsOriginBtn = document.getElementById('gpsOriginBtn');
+        const gpsStatusText = document.getElementById('gpsStatusText');
+
+        // Referencias del Panel de Dueño y Modal
+        const pinModal = document.getElementById('pinModal');
+        const pinInput = document.getElementById('pinInput');
+        const pinError = document.getElementById('pinError');
+        const adminRate = document.getElementById('adminRate');
+        const adminBcvRate = document.getElementById('adminBcvRate');
+        const adminMapsKey = document.getElementById('adminMapsKey');
+        const adminAllowManualKm = document.getElementById('adminAllowManualKm');
+        const adminPhone = document.getElementById('adminPhone');
+        const adminPin = document.getElementById('adminPin');
+        const adminAlexa = document.getElementById('adminAlexa');
+        const adminRoutesList = document.getElementById('adminRoutesList');
+        const historyList = document.getElementById('historyList');
+        const adminSavedToast = document.getElementById('adminSavedToast');
+        const bcvStatusText = document.getElementById('bcvStatusText');
+
+        function renderPublicRoutes() {
+            presetRoutesContainer.innerHTML = '';
+            config.routes.forEach(r => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'rounded-xl border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-blue-500 hover:bg-blue-500/10 transition';
+                btn.textContent = `${r.label} (~${r.km} km)`;
+                btn.addEventListener('click', () => {
+                    kmInput.value = r.km;
+                    destinationInput.value = r.name;
+                    routeStatus.textContent = 'Ruta rápida';
+                    updateCalculation();
+                });
+                presetRoutesContainer.appendChild(btn);
+            });
+        }
+
+        function renderAdminRoutes() {
+            adminRoutesList.innerHTML = '';
+            config.routes.forEach((r, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2 text-xs';
+                row.innerHTML = `
+                    <div class="min-w-0">
+                        <p class="font-bold text-white truncate">${r.label} <span class="text-emerald-400">(${r.km} km)</span></p>
+                        <p class="text-[10px] text-slate-400 truncate">${r.name}</p>
+                    </div>
+                    <button type="button" data-idx="${idx}" class="delete-route-btn text-rose-400 hover:text-rose-300 font-semibold px-2 py-1">
+                        Eliminar
+                    </button>
+                `;
+                adminRoutesList.appendChild(row);
+            });
+
+            adminRoutesList.querySelectorAll('.delete-route-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const i = Number(btn.dataset.idx);
+                    config.routes.splice(i, 1);
+                    saveConfig(config);
+                    renderAdminRoutes();
+                    renderPublicRoutes();
+                });
+            });
+        }
+
+        function applyConfigToPublic() {
+            const rate = Number(config.rate) || 0;
+            headerRateDisplay.textContent = `$${rate.toFixed(2)}`;
+            alexaServiceCard.classList.toggle('hidden', !config.alexaEnabled);
+
+            const manualAllowed = !!config.allowManualKm;
+            kmInput.disabled = !manualAllowed;
+            kmInput.readOnly = !manualAllowed;
+            kmInput.classList.toggle('cursor-not-allowed', !manualAllowed);
+            kmInput.classList.toggle('select-none', !manualAllowed);
+            kmInput.classList.toggle('bg-slate-950/80', !manualAllowed);
+            kmInput.classList.toggle('bg-slate-950', manualAllowed);
+            if (kmBadge) kmBadge.textContent = manualAllowed ? 'Manual' : 'Bloqueado';
+
+            summaryInfoText.innerHTML = `Incluye servicio privado en <strong>Van Foton</strong> con <strong>aire acondicionado full</strong>, <strong>vidrios polarizados</strong>${config.alexaEnabled ? ', <strong>audio/Alexa</strong>' : ''} y conectividad <strong>Starlink</strong> (según disponibilidad de ruta).`;
+            renderPublicRoutes();
+            updateCalculation();
+        }
+
+        function formatBs(amount) {
+            return new Intl.NumberFormat('es-VE', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(amount);
+        }
+
+        function updateCalculation() {
+            const origin = originInput.value.trim() || 'Origen';
+            const destination = destinationInput.value.trim() || 'Destino';
+            const baseKm = Math.max(0, parseFloat(kmInput.value) || 0);
+            const rate = Number(config.rate) || 0;
+            const bcvRate = Math.max(0, Number(config.bcvRate) || 0);
+            const totalKm = isRoundTrip ? baseKm * 2 : baseKm;
+            const total = totalKm * rate;
+            const totalBs = total * bcvRate;
+
+            summaryRoute.textContent = `${origin} → ${destination}`;
+            summaryMode.textContent = isRoundTrip ? 'Ida y Vuelta' : 'Solo Ida';
+            summaryKm.textContent = `${totalKm} km`;
+            summaryRate.textContent = `$${rate.toFixed(2)}`;
+            summaryTotal.textContent = `$${total.toFixed(2)}`;
+            summaryTotalBs.textContent = bcvRate > 0
+                ? `Bs. ${formatBs(totalBs)} (BCV: ${formatBs(bcvRate)})`
+                : 'Tasa BCV no configurada';
+        }
+
+        async function geocodePlace(query) {
+            const cleaned = query.replace(/\b(malec[oó]n|centro|urb\.?|sector)\b/gi, '').trim() || query;
+            const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ve&q=${encodeURIComponent(cleaned + ', Carabobo, Venezuela')}`;
+            const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+            if (!res.ok) throw new Error('Geocoding failed');
+            const data = await res.json();
+            if (!Array.isArray(data) || !data.length) throw new Error('Place not found');
+            return { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
+        }
+
+        async function calculateDistanceByRoad() {
+            const origin = originInput.value.trim();
+            const destination = destinationInput.value.trim();
+            if (!origin || !destination) return;
+
+            routeStatus.textContent = 'Calculando...';
+            try {
+                const [p1, p2] = await Promise.all([geocodePlace(origin), geocodePlace(destination)]);
+                const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${p1.lon},${p1.lat};${p2.lon},${p2.lat}?overview=false`;
+                const routeRes = await fetch(osrmUrl);
+                if (!routeRes.ok) throw new Error('Routing failed');
+                const routeData = await routeRes.json();
+                const meters = routeData?.routes?.[0]?.distance;
+                if (typeof meters !== 'number' || meters <= 0) throw new Error('No distance');
+
+                kmInput.value = (meters / 1000).toFixed(1);
+                routeStatus.textContent = 'Ruta calculada';
+                updateCalculation();
+            } catch {
+                routeStatus.textContent = 'Usa ruta rápida';
+            }
+        }
+
+        async function reverseGeocode(lat, lon) {
+            try {
+                const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&zoom=16&addressdetails=1`;
+                const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+                if (!res.ok) throw new Error('Reverse geocode failed');
+                const data = await res.json();
+                const addr = data?.address || {};
+                const parts = [
+                    addr.road || addr.neighbourhood || addr.suburb,
+                    addr.city || addr.town || addr.municipality || addr.state
+                ].filter(Boolean);
+                return parts.length ? parts.join(', ') : `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+            } catch {
+                return `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+            }
+        }
+
+        function useCurrentLocationAsOrigin() {
+            if (!navigator.geolocation) {
+                if (gpsStatusText) gpsStatusText.textContent = 'Tu navegador no soporta GPS.';
+                return;
+            }
+            if (gpsStatusText) gpsStatusText.textContent = 'Obteniendo ubicación GPS...';
+            try {
+                navigator.geolocation.getCurrentPosition(
+                    async (pos) => {
+                        const { latitude, longitude } = pos.coords;
+                        const placeName = await reverseGeocode(latitude, longitude);
+                        originInput.value = placeName;
+                        if (gpsStatusText) gpsStatusText.textContent = 'Ubicación actual aplicada.';
+                        updateCalculation();
+                        if (destinationInput.value.trim()) {
+                            calculateDistanceByRoad();
+                        }
+                    },
+                    (err) => {
+                        const msg = err && err.code === 1
+                            ? 'Permiso bloqueado en el visor/navegador. Escribe el origen.'
+                            : 'Sin señal GPS aquí. Escribe el origen a mano.';
+                        if (gpsStatusText) gpsStatusText.textContent = msg;
+                    },
+                    { enableHighAccuracy: true, timeout: 10000 }
+                );
+            } catch {
+                if (gpsStatusText) gpsStatusText.textContent = 'GPS bloqueado por el visor. Pruébalo en tu enlace público.';
+            }
+        }
+
+        async function fetchBcvRateLive() {
+            const endpoints = [
+                'https://ve.dolarapi.com/v1/dolares/oficial',
+                'https://pydolarve.org/api/v1/dollar?page=bcv'
+            ];
+
+            for (const url of endpoints) {
+                try {
+                    const res = await fetch(url, { cache: 'no-store' });
+                    if (!res.ok) continue;
+                    const data = await res.json();
+                    const candidate = Number(
+                        data?.promedio ??
+                        data?.price ??
+                        data?.monitors?.usd?.price ??
+                        data?.data?.price
+                    );
+                    if (Number.isFinite(candidate) && candidate > 1) {
+                        config.bcvRate = Number(candidate.toFixed(2));
+                        saveConfig(config);
+                        if (adminBcvRate) adminBcvRate.value = config.bcvRate;
+                        if (bcvStatusText) bcvStatusText.textContent = `BCV en vivo: Bs. ${formatBs(config.bcvRate)} por $.`;
+                        updateCalculation();
+                        return;
+                    }
+                } catch {}
+            }
+
+            if (bcvStatusText) {
+                bcvStatusText.textContent = `Respaldo activo: Bs. ${formatBs(Number(config.bcvRate) || 0)} (editable).`;
+            }
+            updateCalculation();
+        }
+
+        function getQuoteData() {
+            const origin = originInput.value.trim() || 'No especificado';
+            const destination = destinationInput.value.trim() || 'No especificado';
+            const baseKm = Math.max(0, parseFloat(kmInput.value) || 0);
+            const rate = Number(config.rate) || 0;
+            const bcvRate = Math.max(0, Number(config.bcvRate) || 0);
+            const totalKm = isRoundTrip ? baseKm * 2 : baseKm;
+            const total = totalKm * rate;
+            const totalBs = total * bcvRate;
+            const mode = isRoundTrip ? 'Ida y Vuelta' : 'Solo Ida';
+            const extras = config.alexaEnabled ? 'Starlink Wi-Fi, aire full, vidrios polarizados, audio/Alexa y total privacidad.' : 'Starlink Wi-Fi, aire full, vidrios polarizados y total privacidad.';
+
+            return {
+                origin, destination, mode, totalKm, rate, total, totalBs, bcvRate,
+                text: `Hola, me interesa cotizar un viaje privado en la Van Foton VIP:\n\n` +
+                      `• Ruta: ${origin} → ${destination}\n` +
+                      `• Modalidad: ${mode}\n` +
+                      `• Distancia: ${totalKm} km ($${rate.toFixed(2)}/km)\n` +
+                      `• Total estimado: $${total.toFixed(2)} (Bs. ${formatBs(totalBs)} / BCV ${formatBs(bcvRate)})\n\n` +
+                      `Servicios: ${extras}`
+            };
+        }
+
+        let routeDebounceTimer = null;
+        function scheduleRouteCalculation() {
+            clearTimeout(routeDebounceTimer);
+            routeDebounceTimer = setTimeout(calculateDistanceByRoad, 800);
+        }
+
+        originInput.addEventListener('input', () => {
+            updateCalculation();
+            scheduleRouteCalculation();
+        });
+        destinationInput.addEventListener('input', () => {
+            updateCalculation();
+            scheduleRouteCalculation();
+        });
+        kmInput.addEventListener('input', updateCalculation);
+        calcRouteBtn.addEventListener('click', calculateDistanceByRoad);
+        if (gpsOriginBtn) gpsOriginBtn.addEventListener('click', useCurrentLocationAsOrigin);
+        oneWayBtn.addEventListener('click', () => {
+            isRoundTrip = false;
+            oneWayBtn.className = 'trip-type-btn rounded-xl border border-blue-500 bg-blue-500/15 py-3 px-4 text-sm font-semibold text-blue-300 transition flex items-center justify-center gap-2';
+            roundTripBtn.className = 'trip-type-btn rounded-xl border border-slate-700 bg-slate-950 py-3 px-4 text-sm font-semibold text-slate-400 hover:text-white transition flex items-center justify-center gap-2';
+            updateCalculation();
+        });
+
+        roundTripBtn.addEventListener('click', () => {
+            isRoundTrip = true;
+            roundTripBtn.className = 'trip-type-btn rounded-xl border border-blue-500 bg-blue-500/15 py-3 px-4 text-sm font-semibold text-blue-300 transition flex items-center justify-center gap-2';
+            oneWayBtn.className = 'trip-type-btn rounded-xl border border-slate-700 bg-slate-950 py-3 px-4 text-sm font-semibold text-slate-400 hover:text-white transition flex items-center justify-center gap-2';
+            updateCalculation();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            originInput.value = 'Guacara';
+            destinationInput.value = 'Viaje corto / Zona local';
+            kmInput.value = 10;
+            oneWayBtn.click();
+            routeStatus.textContent = 'Listo';
+        });
+
+        whatsappBtn.addEventListener('click', () => {
+            const q = getQuoteData();
+            saveHistoryItem({
+                date: new Date().toLocaleString('es-VE'),
+                origin: q.origin,
+                destination: q.destination,
+                route: `${q.origin} → ${q.destination}`,
+                mode: q.mode,
+                km: q.totalKm,
+                rate: q.rate.toFixed(2),
+                bcvRate: q.bcvRate.toFixed(2),
+                total: q.total.toFixed(2),
+                totalBs: formatBs(q.totalBs)
+            });
+            const cleanPhone = (config.phone || '584121328381').replace(/\D/g, '');
+            window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(q.text)}`, '_blank');
+        });
+
+        copyBtn.addEventListener('click', () => {
+            const q = getQuoteData();
+            const textArea = document.createElement('textarea');
+            textArea.value = q.text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+            } catch {}
+            document.body.removeChild(textArea);
+
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2500);
+        });
+
+        function buildMapsRouteUrl(item) {
+            const origin = item.origin || (item.route ? item.route.split('→')[0].trim() : 'Guacara');
+            const destination = item.destination || (item.route && item.route.includes('→') ? item.route.split('→')[1].trim() : 'Destino');
+            return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=driving`;
+        }
+
+        function buildPickupUrl(item) {
+            const pickup = item.origin || (item.route ? item.route.split('→')[0].trim() : 'Guacara');
+            return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(pickup)}&travelmode=driving`;
+        }
+
+        function buildDropoffUrl(item) {
+            const pickup = item.origin || (item.route ? item.route.split('→')[0].trim() : 'Guacara');
+            const dropoff = item.destination || (item.route && item.route.includes('→') ? item.route.split('→')[1].trim() : 'Destino');
+            return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(pickup)}&destination=${encodeURIComponent(dropoff)}&travelmode=driving`;
+        }
+
+        function downloadFile(filename, content, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function exportHistoryCsv() {
+            const list = loadHistory();
+            if (!list.length) return;
+            const headers = ['Fecha y Hora', 'Origen', 'Destino', 'Modalidad', 'KM', 'Tarifa USD', 'Total USD', 'Tasa BCV', 'Total Bs'];
+            const rows = list.map(h => [
+                h.date || '',
+                h.origin || '',
+                h.destination || h.route || '',
+                h.mode || '',
+                h.km || 0,
+                h.rate || config.rate,
+                h.total || '0.00',
+                h.bcvRate || config.bcvRate,
+                h.totalBs || '0.00'
+            ]);
+            const csv = [headers, ...rows]
+                .map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))
+                .join('\n');
+            downloadFile(`cotizaciones_van_foton_${new Date().toISOString().slice(0, 10)}.csv`, '\uFEFF' + csv, 'text/csv;charset=utf-8;');
+        }
+
+        function exportHistoryTxt() {
+            const list = loadHistory();
+            if (!list.length) return;
+            const lines = list.map((h, i) => (
+                `#${i + 1} | ${h.date || ''}\n` +
+                `Ruta: ${h.route || `${h.origin || ''} → ${h.destination || ''}`}\n` +
+                `Modalidad: ${h.mode || ''} | Distancia: ${h.km || 0} km\n` +
+                `Total: $${h.total || '0.00'} | Bs. ${h.totalBs || '0.00'} (BCV: ${h.bcvRate || config.bcvRate})\n` +
+                `----------------------------------------`
+            ));
+            downloadFile(`respaldo_van_foton_${new Date().toISOString().slice(0, 10)}.txt`, lines.join('\n'), 'text/plain;charset=utf-8;');
+        }
+
+        function renderHistory() {
+            const list = loadHistory();
+            if (!list.length) {
+                historyList.innerHTML = '<p class="text-slate-500">Aún no hay cotizaciones enviadas desde este navegador.</p>';
+                return;
+            }
+            historyList.innerHTML = list.map((h, idx) => {
+                const pickupUrl = buildPickupUrl(h);
+                const dropoffUrl = buildDropoffUrl(h);
+                return `
+                    <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/60 px-3.5 py-2.5">
+                        <div>
+                            <p class="font-bold text-white">${h.route} <span class="text-slate-400 font-normal">• ${h.mode} (${h.km} km)</span></p>
+                            <p class="text-[10px] text-slate-500">${h.date} • Bs. ${h.totalBs || '0.00'}</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-emerald-400 font-bold mr-1">$${h.total}</span>
+                            <a href="${pickupUrl}" target="_blank" rel="noopener noreferrer"
+                                class="rounded-lg border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-semibold px-2.5 py-1 text-[11px] transition">
+                                Ir a recoger
+                            </a>
+                            <a href="${dropoffUrl}" target="_blank" rel="noopener noreferrer"
+                                class="rounded-lg border border-blue-500/40 bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 font-semibold px-2.5 py-1 text-[11px] transition">
+                                Ir a destino
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openOwnerPanel() {
+            adminRate.value = config.rate;
+            adminBcvRate.value = config.bcvRate;
+            adminMapsKey.value = config.mapsApiKey || '';
+            adminAllowManualKm.checked = !!config.allowManualKm;
+            adminPhone.value = config.phone;
+            adminPin.value = config.pin;
+            adminAlexa.checked = !!config.alexaEnabled;
+            renderAdminRoutes();
+            renderHistory();
+            publicView.classList.add('hidden');
+            ownerView.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.getElementById('openOwnerModalBtn').addEventListener('click', () => {
+            pinInput.value = '';
+            pinError.classList.add('hidden');
+            pinModal.classList.remove('hidden');
+            setTimeout(() => pinInput.focus(), 100);
+        });
+
+        document.getElementById('closePinModalBtn').addEventListener('click', () => pinModal.classList.add('hidden'));
+
+        document.getElementById('submitPinBtn').addEventListener('click', () => {
+            if (pinInput.value.trim() === String(config.pin)) {
+                pinModal.classList.add('hidden');
+                openOwnerPanel();
+            } else {
+                pinError.classList.remove('hidden');
+            }
+        });
+
+        pinInput.addEventListener('keydown', e => {
+            if (e.key === 'Enter') document.getElementById('submitPinBtn').click();
+        });
+
+        document.getElementById('backToPublicBtn').addEventListener('click', () => {
+            ownerView.classList.add('hidden');
+            publicView.classList.remove('hidden');
+            applyConfigToPublic();
+        });
+
+        document.getElementById('saveAdminBtn').addEventListener('click', () => {
+            config.rate = Math.max(0.1, parseFloat(adminRate.value) || 1.5);
+            config.bcvRate = Math.max(0, parseFloat(adminBcvRate.value) || 0);
+            config.mapsApiKey = adminMapsKey.value.trim();
+            config.allowManualKm = adminAllowManualKm.checked;
+            config.phone = adminPhone.value.trim() || '584121328381';
+            config.pin = adminPin.value.trim() || '1234';
+            config.alexaEnabled = adminAlexa.checked;
+            saveConfig(config);
+            applyConfigToPublic();
+            adminSavedToast.classList.remove('hidden');
+            setTimeout(() => adminSavedToast.classList.add('hidden'), 2500);
+        });
+
+        document.getElementById('fetchBcvBtn').addEventListener('click', fetchBcvRateLive);
+
+        document.getElementById('restoreDefaultsBtn').addEventListener('click', () => {
+            config = { ...DEFAULT_CONFIG };
+            saveConfig(config);
+            openOwnerPanel();
+            applyConfigToPublic();
+        });
+
+        document.getElementById('addRouteBtn').addEventListener('click', () => {
+            const label = document.getElementById('newRouteLabel').value.trim();
+            const name = document.getElementById('newRouteDest').value.trim() || label;
+            const km = parseFloat(document.getElementById('newRouteKm').value);
+            if (!label || !km || km <= 0) return;
+            config.routes.push({ label, name, km });
+            saveConfig(config);
+            document.getElementById('newRouteLabel').value = '';
+            document.getElementById('newRouteDest').value = '';
+            document.getElementById('newRouteKm').value = '';
+            renderAdminRoutes();
+            renderPublicRoutes();
+        });
+
+        document.getElementById('exportCsvBtn').addEventListener('click', exportHistoryCsv);
+        document.getElementById('exportTxtBtn').addEventListener('click', exportHistoryTxt);
+
+        document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+            localStorage.removeItem(HISTORY_KEY);
+            renderHistory();
+        });
+
+        applyConfigToPublic();
+        syncConfigFromCloud().then(() => {
+            fetchBcvRateLive();
+        });
+    </script>
+</body>
+</html>
